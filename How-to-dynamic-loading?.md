@@ -202,6 +202,97 @@ namespace Sample
 }
 
 ```
+## 列挙操作
+
+単純に`foreach`したい場合は、普通に出来ます。
+列挙結果は、`(dynamic key,dynamic value)`と言う形になります。
+
+以下のようなデータをロードした場合
+
+
+```js
+
+{
+  1: {
+        name: 'name3',
+        nameJP: 'name3Jp',
+        image: 'name3.png',
+		RNG: 0
+  },
+  2: {
+        name: 'name4',
+        nameJP: 'name4Jp',
+        image: 'name4.png',
+		RNG: 1
+  },
+  6: {
+        name: 'name5',
+        nameJP: 'name5Jp',
+        image: 'name5.png',
+		RNG: 0
+  },
+  7: {
+        name: 'name6',
+        nameJP: 'name6Jp',
+        image: 'name6.png',
+		RNG: 1
+  }
+}
+
+```
+
+この、Idとnameを列挙したい場合、以下のようにします。
+
+```cs
+
+using System;
+using JsDataParser.DataLoader;
+
+namespace Sample
+{
+	internal class Program
+	{
+		private static void Main(string[] args)
+		{
+			dynamic data = DataLoader.LoadAsDynamic("SampleData.txt");
+
+			foreach ((dynamic key,dynamic value) elem in data)
+			{
+				Console.WriteLine($"Id:{elem.key} name:{elem.value.name}");
+			}
+		}
+	}
+}
+
+```
+
+また、`data[1]`の内容を列挙する場合も同様になります。
+
+```cs
+
+using System;
+using JsDataParser.DataLoader;
+
+namespace Sample
+{
+	internal class Program
+	{
+		private static void Main(string[] args)
+		{
+			dynamic data = DataLoader.LoadAsDynamic("SampleData.txt");
+
+			foreach ((dynamic key,dynamic value) elem in data[1])
+			{
+				Console.WriteLine($"PrpertyName:{elem.key} Value:{elem}");
+			}
+		}
+	}
+}
+
+```
+
+
+
 
 ## 制約事項
 
