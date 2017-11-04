@@ -202,6 +202,58 @@ namespace Sample
 }
 
 ```
+
+## プロパティの値がリテラル以外の場合の取り扱い
+
+以下のようなデータの場合、プロパティの値は非リテラルとなります。
+
+
+
+```js
+
+{
+   1: {
+        canTorp: function () {
+        return (this.HP / this.maxHP > .5);
+        },
+        type: MAINGUNM,
+        btype: B_MAINGUN,
+        atype: A_GUN
+    }
+}
+
+```
+
+このように、関数や、定数にアクセスする場合、以下のよう名プロパティアクセスが必要になります。
+
+```cs
+
+using System;
+using JsDataParser.DataLoader;
+
+namespace Sample
+{
+	internal class Program
+	{
+		private static void Main(string[] args)
+		{
+			dynamic data = DataLoader.LoadAsDynamic("SampleData.txt");
+			dynamic datum = data[1];
+
+			string function = datum.canTorp.Function;
+			Console.WriteLine(function);
+
+			string identity = datum.type.Identity;
+			Console.WriteLine(identity);
+
+		}
+	}
+}
+
+```
+
+上記のように、関数を取得する場合は、`Function`プロパティに、定数値の場合は、`Identity`プロパティにアクセスすることで、文字列を取得できます。
+
 ## 列挙操作
 
 単純に`foreach`したい場合は、普通に出来ます。
