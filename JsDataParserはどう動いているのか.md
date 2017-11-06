@@ -155,3 +155,19 @@ Propertyの値を表現している。
 各々は当該するProperty経由で適宜C#の型にマッピングされる形で取得可能。
 但し、取得が不正な場合は例外が発生する。
 
+## Entity経由で値を呼び出す
+
+Entityのみを使って特定の要素へのアクセスは以下のようになる。
+
+```cs
+
+		private static void Main()
+		{
+			ObjectLiteralEntity rootEntity=BuidEntity();
+			ObjectLiteralEntity nested = rootEntity[new IdentifierEntity(1)].NestedObject;
+			ValueEntity nameValue = nested[new IdentifierEntity("name", true)];
+
+			Console.WriteLine(nameValue.String);
+		}
+
+```
