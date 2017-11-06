@@ -105,3 +105,53 @@
 		}
 
 ```
+
+
+## 各EntityのRole
+
+### ObjectLiteralEntity
+
+このEntityはjsの`{...}`の部分を表現している。
+中身を`Key-Value`スタイルで保持している。たとえば先のサンプルで作成した、`rootEntity`に対して、`1:`の要素を取得したい場合は、以下のようにする。
+
+```cs
+
+var value = rootEntity[new IdentifierEntity(1)];
+
+```
+
+但し、ここで取得できるのは後述する`ValueEntity`となる。
+
+### IdentifierEntity
+
+これはPropertyの識別子を表現している。
+なぜ一般的な文字列では無く、このような形式を用いたかは、Propertyの識別子が一般的な識別子だけでは無く、リテラル出会ってもかまわないことに起因している。
+
+従って、IdentifierEntityは、以下の型をとりえる。
+
+1. Integer literal
+1. Real literal
+1. String literal
+1. Boolean literal
+1. Common identifier
+
+各々は当該するProperty経由で適宜C#の型にマッピングされる形で取得可能。
+但し、取得が不正な場合は例外が発生する。
+
+### ValueEntity
+
+Propertyの値を表現している。
+とりえる型は以下の通りとなる。
+
+1. Integer literal
+1. Real literal
+1. Boolean literal
+1. String literal
+1. Constant identifier
+1. Array
+1. Nested object literal
+1. Function
+
+各々は当該するProperty経由で適宜C#の型にマッピングされる形で取得可能。
+但し、取得が不正な場合は例外が発生する。
+
